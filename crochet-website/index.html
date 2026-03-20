@@ -1,36 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DreamyStitchCrochet | Handcrafted Crochet</title>
-    <!-- Google Fonts -->
+    <title>DreamyStitchCrochet | Artisan Handcrafted Pieces</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- 'Libre Baskerville' for headers, 'Inter' for body -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap"
-        rel="stylesheet">
-    <!-- FontAwesome -->
+    <!-- Earthy typography: Inter body, Libre Baskerville headers -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-container">
             <div class="logo">DreamyStitchCrochet</div>
             <div class="nav-links">
+                <a href="#hero">Home</a>
                 <a href="#shop">Shop</a>
                 <a href="#about">About</a>
-                <a href="#contact">Contact</a>
             </div>
             <div class="nav-actions">
+                <button id="authBtn" class="btn-text">Login</button>
                 <div class="cart-icon" id="cartToggle">
                     <i class="fa-solid fa-basket-shopping"></i>
-                    <span class="cart-count">0</span>
+                    <span class="cart-count" id="cartCount">0</span>
                 </div>
                 <div class="hamburger" id="hamburger">
                     <i class="fa-solid fa-bars"></i>
@@ -39,15 +34,14 @@
         </div>
         <!-- Mobile Menu -->
         <div class="mobile-menu" id="mobileMenu">
+            <a href="#hero">Home</a>
             <a href="#shop">Shop</a>
             <a href="#about">About</a>
-            <a href="#contact">Contact</a>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="hero">
-        <img src="assets/hero_banner.png" alt="Close up textured crochet stitching" class="hero-bg">
+    <header class="hero" id="hero">
         <div class="hero-content">
             <h1>Handcrafted with Love,<br>Stitched for You</h1>
             <p>Discover our cozy collection of artisan wool accessories.</p>
@@ -55,87 +49,12 @@
         </div>
     </header>
 
-    <!-- Featured Categories -->
-    <section class="categories" id="categories">
+    <!-- Products Section -->
+    <section class="shop" id="shop">
         <div class="container">
-            <div class="section-header">
-                <h2>Our Signature Collection</h2>
-                <p>Beautiful hair ties wrapped in premium wool for a soft, stylish touch.</p>
-            </div>
-            <div class="category-grid">
-                <div class="category-card">
-                    <img src="assets/hair_tie_blush.png" alt="Blush Hair Tie">
-                    <div class="category-label">Muted Blush</div>
-                </div>
-                <div class="category-card">
-                    <img src="assets/hair_tie_sage.png" alt="Sage Hair Tie">
-                    <div class="category-label">Sage Green</div>
-                </div>
-                <div class="category-card">
-                    <img src="assets/hair_tie_terracotta.png" alt="Terracotta Hair Tie">
-                    <div class="category-label">Terracotta</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Bestsellers Carousel -->
-    <section class="bestsellers" id="shop">
-        <div class="container">
-            <div class="section-header">
-                <h2>Bestsellers</h2>
-                <div class="carousel-controls">
-                    <button class="carousel-btn prev" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
-                    <button class="carousel-btn next" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
-                </div>
-            </div>
-            <div class="carousel-wrapper">
-                <div class="carousel-track" id="carouselTrack">
-                    <!-- Product 1 -->
-                    <div class="product-card">
-                        <div class="product-img-wrapper">
-                            <img src="assets/hair_tie_blush.png" alt="Muted Blush Wool Hair Tie">
-                        </div>
-                        <div class="product-info">
-                            <h3>Muted Blush Classic</h3>
-                            <p class="price">₹45.00</p>
-                            <button class="btn btn-outline add-to-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                    <!-- Product 2 -->
-                    <div class="product-card">
-                        <div class="product-img-wrapper">
-                            <img src="assets/hair_tie_sage.png" alt="Sage Green Wool Hair Tie">
-                        </div>
-                        <div class="product-info">
-                            <h3>Sage Green Twist</h3>
-                            <p class="price">₹50.00</p>
-                            <button class="btn btn-outline add-to-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                    <!-- Product 3 -->
-                    <div class="product-card">
-                        <div class="product-img-wrapper">
-                            <img src="assets/hair_tie_terracotta.png" alt="Terracotta Wool Hair Tie">
-                        </div>
-                        <div class="product-info">
-                            <h3>Terracotta Warmth</h3>
-                            <p class="price">₹55.00</p>
-                            <button class="btn btn-outline add-to-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                    <!-- Product 4 -->
-                    <div class="product-card">
-                        <div class="product-img-wrapper">
-                            <img src="assets/hair_tie_blush.png" alt="Rose Quartz Wool Hair Tie">
-                        </div>
-                        <div class="product-info">
-                            <h3>Rose Quartz Twist</h3>
-                            <p class="price">₹65.00</p>
-                            <button class="btn btn-outline add-to-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
+            <h2 class="section-title">Our Signature Collection</h2>
+            <div class="product-grid" id="productGrid">
+                <!-- Products dynamically injected via app.js -->
             </div>
         </div>
     </section>
@@ -148,71 +67,84 @@
             </div>
             <div class="about-content">
                 <h2>Meet the Maker</h2>
-                <p>Hello! I'm Mansi, the hands and heart behind DreamyStitchCrochet. My love for crocheting began in my
-                    mother's living room, surrounded by piles of colorful yarn. Slowly, what started as a hobby
-                    blossomed into a passion for creating tactile, beautiful pieces that add a cozy touch to everyday
-                    life.</p>
-                <p>Each hair tie is meticulously wrapped and stitched, ensuring that every piece is as unique as you
-                    are. I believe in slow fashion, high-quality materials, and putting a little piece of love into
-                    everything I make.</p>
-                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4archive/5/52/20110303102146%21Handwritten_signature.png"
-                    alt="Mansi Signature" class="signature"
-                    style="height:40px; opacity:0.6; mix-blend-mode:multiply; margin-top:1rem;">
+                <p>Hello! I'm Mansi, the hands and heart behind DreamyStitchCrochet. My love for crocheting began in my mother's living room, surrounded by piles of colorful yarn. Slowly, what started as a hobby blossomed into a passion for creating tactile, beautiful pieces that add a cozy touch to everyday life.</p>
+                <p>Each hair tie is meticulously wrapped and stitched, ensuring that every piece is as unique as you are. I believe in slow fashion, high-quality materials, and putting a little piece of love into everything I make.</p>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4archive/5/52/20110303102146%21Handwritten_signature.png" alt="Mansi Signature" class="signature" style="height:40px; opacity:0.6; mix-blend-mode:multiply; margin-top:1rem;">
             </div>
-        </div>
-    </section>
-
-    <!-- Newsletter -->
-    <section class="newsletter">
-        <div class="container newsletter-container">
-            <h2>Join Our Cozy Community</h2>
-            <p>Sign up and enjoy <strong>10% off</strong> your first order!</p>
-            <form class="newsletter-form" id="newsletterForm">
-                <input type="email" placeholder="Enter your email address" required>
-                <button type="submit" class="btn btn-primary">Subscribe</button>
-            </form>
-            <div class="success-message" id="successMessage" style="display:none; margin-top:1rem; color:#d6b5b0;">Thank
-                you for subscribing! Check your email for your code.</div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer id="contact">
-        <div class="container footer-container">
-            <div class="footer-col brand">
-                <h3>DreamyStitchCrochet</h3>
-                <p>Handcrafted wool accessories ethically made with love.</p>
-                <div class="socials">
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-pinterest"></i></a>
-                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
-                </div>
-            </div>
-            <div class="footer-col links">
-                <h4>Shop</h4>
-                <a href="#">All Products</a>
-                <a href="#">Hair Ties</a>
-                <a href="#">Accessories</a>
-            </div>
-            <div class="footer-col links">
-                <h4>Customer Care</h4>
-                <a href="#">Shipping Policies</a>
-                <a href="#">Returns & Exchanges</a>
-                <a href="#">Care Instructions</a>
-                <a href="#">FAQ</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
+    <footer>
+        <div class="container footer-content">
+            <h3 style="font-family: 'Libre Baskerville', serif; margin-bottom: 0.5rem;">DreamyStitchCrochet</h3>
             <p>&copy; 2026 DreamyStitchCrochet. All Rights Reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
         </div>
     </footer>
 
-    <!-- Cart Toast Notification -->
-    <div class="cart-toast" id="cartToast">
-        <i class="fa-solid fa-circle-check"></i> Item added to your cart!
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button id="closeCart" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items dynamically injected via app.js -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal:</span>
+                <span id="cartTotal">₹0.00</span>
+            </div>
+            <button id="checkoutBtn" class="btn btn-primary w-100">Checkout</button>
+        </div>
+    </div>
+    
+    <!-- Shared Overlay for Cart and Auth Modal -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <button id="closeAuth" class="close-btn hidden-mobile"><i class="fa-solid fa-xmark"></i></button>
+        <div class="auth-box">
+            <h2 id="authTitle">Login / Sign Up</h2>
+            
+            <!-- Step 1: Phone Number Input -->
+            <div id="phoneStep">
+                <p style="margin-bottom: 1rem;">Enter your phone number to continue</p>
+                <div class="input-group">
+                    <input type="tel" id="phoneNumber" placeholder="+91 9876543210" required>
+                </div>
+                <button id="sendCodeBtn" class="btn btn-primary w-100 mt-1">Send Code</button>
+            </div>
+
+            <!-- Step 2: OTP Input -->
+            <div id="otpStep" class="hidden">
+                <p style="margin-bottom: 1rem;">Enter the 6-digit code sent to your phone</p>
+                <div class="input-group">
+                    <input type="text" id="otpCode" placeholder="123456" maxlength="6" required>
+                </div>
+                <button id="verifyCodeBtn" class="btn btn-primary w-100 mt-1">Verify Code</button>
+            </div>
+
+            <!-- Recaptcha Container (Invisible or Visible) -->
+            <div id="recaptcha-container"></div>
+            
+            <!-- Status Message -->
+            <p id="authMessage" class="auth-message"></p>
+        </div>
     </div>
 
-    <script src="script.js"></script>
-</body>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Item added to cart!</div>
 
+    <!-- Firebase SDK (Modular) Auth logic -->
+    <script type="module" src="auth.js"></script>
+    <!-- Vanilla JS App / Cart logic -->
+    <script src="app.js"></script>
+</body>
 </html>
