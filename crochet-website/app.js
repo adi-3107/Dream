@@ -37,10 +37,13 @@ const mobileMenu = document.getElementById('mobileMenu');
  * Creates 'Add to Cart' buttons bound to the specific product ID.
  */
 function renderProducts() {
+    if (!productGrid) return; // Only run on pages that have the product grid
     productGrid.innerHTML = ''; // Clear fallback content
-    products.forEach(product => {
+    products.forEach((product, index) => {
+        const delay = index * 0.1; // Staggered animation effect
         const card = document.createElement('div');
-        card.className = 'product-card';
+        card.className = `product-card fade-in`;
+        card.style.transitionDelay = `${delay}s`;
         card.innerHTML = `
             <div class="product-img">
                 <img src="${product.image}" alt="${product.title}">
@@ -215,6 +218,26 @@ mobileMenu.querySelectorAll('a').forEach(link => {
     });
 });
 
+// --- Observer for Animations ---
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: "0px 0px -50px 0px"
+};
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, observerOptions);
+
+// Function to trigger observer on loaded elements
+function initAnimations() {
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
 // --- 6. Initialization on Load ---
 renderProducts();
 updateCartUI();
+initAnimations();
