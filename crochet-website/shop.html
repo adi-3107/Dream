@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | DreamyStitchCrochet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">DreamyStitchCrochet</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html" class="active">Shop</a>
+            </div>
+            <div class="nav-actions">
+                <button id="authBtn" class="btn-text">Login</button>
+                <div class="cart-icon" id="cartToggle">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html">Home</a>
+            <a href="shop.html" class="active">Shop</a>
+        </div>
+    </nav>
+
+    <!-- Page Header (Replacing Hero) -->
+    <header class="page-header fade-in">
+        <div class="container">
+            <h1>Our Signature Collection</h1>
+            <p>Beautiful hair ties wrapped in premium wool for a soft, stylish touch.</p>
+        </div>
+    </header>
+
+    <!-- Products Section -->
+    <section class="shop" id="shop">
+        <div class="container">
+            <div class="product-grid" id="productGrid">
+                <!-- Products dynamically injected via app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <h3 style="font-family: 'Libre Baskerville', serif; margin-bottom: 0.5rem;">DreamyStitchCrochet</h3>
+            <p>&copy; 2026 DreamyStitchCrochet. All Rights Reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button id="closeCart" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items dynamically injected via app.js -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal:</span>
+                <span id="cartTotal">₹0.00</span>
+            </div>
+            <button id="checkoutBtn" class="btn btn-primary w-100 bounce">Checkout</button>
+        </div>
+    </div>
+    
+    <!-- Shared Overlay for Cart and Auth Modal -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <button id="closeAuth" class="close-btn hidden-mobile"><i class="fa-solid fa-xmark"></i></button>
+        <div class="auth-box">
+            <h2 id="authTitle">Login / Sign Up</h2>
+            
+            <div id="phoneStep">
+                <p style="margin-bottom: 1rem;">Enter your phone number to continue</p>
+                <div class="input-group">
+                    <input type="tel" id="phoneNumber" placeholder="+91 9876543210" required>
+                </div>
+                <button id="sendCodeBtn" class="btn btn-primary w-100 mt-1">Send Code</button>
+            </div>
+
+            <div id="otpStep" class="hidden">
+                <p style="margin-bottom: 1rem;">Enter the 6-digit code sent to your phone</p>
+                <div class="input-group">
+                    <input type="text" id="otpCode" placeholder="123456" maxlength="6" required>
+                </div>
+                <button id="verifyCodeBtn" class="btn btn-primary w-100 mt-1">Verify Code</button>
+            </div>
+
+            <div id="recaptcha-container"></div>
+            <p id="authMessage" class="auth-message"></p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Item added to cart!</div>
+
+    <!-- Firebase SDK (Modular) Auth logic -->
+    <script type="module" src="auth.js"></script>
+    <!-- Vanilla JS App / Cart logic -->
+    <script src="app.js"></script>
+</body>
+</html>
